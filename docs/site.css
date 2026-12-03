@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f7f3;
+  --ink: #172820;
+  --green: #176e4b;
+  --line: #d9dfd7;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button, select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #ba622d; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.wrap { width: min(1224px, calc(100% - clamp(32px, 9vw, 156px))); margin-inline: auto; }
+.topbar { background: #fcfdfa; border-bottom: 1px solid var(--line); }
+.topbar-inner { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: #17392b; text-decoration: none; font-weight: 690; font-size: 1.3rem; letter-spacing: -.052em; }
+.brand img { width: 33px; height: 33px; }
+.shell-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); font-size: .9rem; font-weight: 550; }
+.shell-links :is(a, button) { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; padding: .38rem 0; text-decoration: none; background: transparent; border: 0; color: #405047; }
+.shell-links :is(a, button):hover, .guide-list a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.shell-links svg { width: 17px; height: 17px; }
+.shell-skip { position: absolute; z-index: 2; left: 1rem; top: -10rem; background: white; padding: .5rem 1rem; }
+.shell-skip:focus { top: 1rem; }
+.hero { position: relative; isolation: isolate; min-height: 218px; overflow: hidden; display: flex; align-items: center; margin-top: 28px; border-radius: 17px; color: #fff; background: radial-gradient(ellipse at 73% 52%, #205440 0%, #153e30 48%, #113629 92%); }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(to right, #a7ddab12 1px, transparent 1px), linear-gradient(to bottom, #a7ddab12 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(90deg,transparent 24%,black 82%); }
+.hero-copy { width: 56%; padding: 30px 0 31px clamp(25px, 3.6vw, 54px); }
+.hero-domain { display: flex; align-items: center; gap: 9px; color: #c7e4b2; letter-spacing: .13em; font: 600 .78rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.hero-domain::before { content: ""; width: 22px; height: 2px; background: #c1df9f; }
+.hero h1 { margin: 9px 0 10px; line-height: 1.15; font-size: clamp(2rem, 3.4vw, 3.4rem); letter-spacing: -.055em; font-weight: 650; }
+.hero p { margin: 0; max-width: 36em; font-size: 1rem; color: #d5e4da; line-height: 1.75; }
+.hero-chart { display: block; position: absolute; right: 1%; top: 0; height: 100%; width: 44%; pointer-events: none; }
+.chapter-nav { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 18px 0 0; scroll-margin-top: 16px; }
+.chapter { display: flex; align-items: center; gap: 13px; padding: 14px clamp(12px,1.6vw,24px); position: relative; border: 1px solid var(--line); border-radius: 12px; background: #fff; text-decoration: none; transition: border-color 150ms, background 150ms; }
+.chapter:hover { border-color: #8fa99a; background: #f9fbf8; }
+.chapter[aria-current="page"] { border-color: #79a98c; background: #eaf3e9; }
+.chapter-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; background: #f1f4ee; color: #50645a; flex-shrink: 0; }
+.chapter[aria-current="page"] .chapter-icon { background: #d4e8d4; color: #1d6545; }
+.chapter-icon svg { width: 23px; height: 23px; }
+.chapter-name, .chapter-en { display: block; }
+.chapter-name { font-size: 1rem; font-weight: 650; }
+.chapter-en { font-size: .79rem; line-height: 1.4; color: #53675c; }
+.lesson-heading { margin: 29px 0 17px; }
+.lesson-heading h2 { font-size: clamp(1.55rem,2.2vw,2rem); font-weight: 680; letter-spacing: -.045em; line-height: 1.3; margin: 0 0 5px; }
+.lesson-heading p { margin: 0; font-size: 1rem; line-height: 1.65; color: #536259; }
+.site-main { padding-bottom: 48px; }
+.guide { width: min(calc(100% - 32px),570px); max-height: 85dvh; border: 1px solid #c8d5c9; border-radius: 16px; padding: clamp(20px,3.2vw,36px); background: #fbfcf9; color: var(--ink); box-shadow: 0 22px 80px #11281c33; }
+.guide::backdrop { background: #10251bcc; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; }
+.guide h2 { margin: 0; font-size: 1.6rem; }
+.guide-head button { border: 1px solid var(--line); background: #fff; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); }
+.guide-head svg { width: 17px; }
+.guide-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.guide-list li { padding: 14px 0; border-top: 1px solid var(--line); }
+.guide-list h3 { margin: 0; font-size: 1.03rem; }
+.guide-list p { margin: 5px 0; color: #4b6053; }
+.guide-list a { color: var(--green); text-underline-offset: 3px; font-size: .9rem; }
+@media (max-width: 850px) {
+  .chapter-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 780px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero { min-height: 192px; }
+  .hero-copy { width: 61%; }
+  .hero-chart { right: -4%; }
+  .chapter { padding: 11px; gap: 8px; }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 28px); }
+  .topbar-inner { height: 58px; }
+  .shell-links { gap: 14px; font-size: .86rem; }
+  .top-labs { display: none !important; }
+  .hero { margin-top: 16px; min-height: 177px; border-radius: 12px; }
+  .hero-copy { width: 80%; padding: 20px; }
+  .hero h1 { font-size: clamp(1.8rem,6vw,2.25rem); }
+  .hero p { font-size: .9rem; max-width: 17em; }
+  .hero-chart { right: -21%; width: 62%; opacity: .52; z-index: -1; }
+  .chapter-nav { gap: 6px; margin-top: 10px; }
+  .chapter { align-items: center; padding: 9px 10px; gap: 9px; border-radius: 9px; }
+  .chapter-icon { background: none !important; width: 22px; height: 22px; }
+  .chapter-icon svg { width: 21px; height: 21px; }
+  .chapter-name { font-size: .92rem; }
+  .chapter-en { font-size: .75rem; }
+  .lesson-heading { margin: 21px 0 13px; }
+}

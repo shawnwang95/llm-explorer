@@ -1,0 +1,176 @@
+.att-lab {
+  --att-green: #186647;
+  --att-ink: #1a2d23;
+  --att-soft: #52635a;
+  --att-line: #d8e0d7;
+  --att-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(255px, .91fr);
+  align-items: start;
+  gap: 1rem;
+  color: var(--att-ink);
+}
+.att-lab *, .att-lab *::before, .att-lab *::after { box-sizing: border-box; }
+.att-lab .att-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--att-line);
+  border-radius: 14px;
+  background: white;
+}
+.att-lab .att-card-header {
+  min-height: 3.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .85rem 1.25rem;
+  border-bottom: 1px solid var(--att-line);
+}
+.att-lab h2, .att-lab h3, .att-lab p { margin: 0; }
+.att-lab .att-card-header h2, .att-lab h3 { letter-spacing: 0; color: var(--att-ink); }
+.att-lab .att-card-header h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: inherit;
+  font-size: 1.04rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+.att-lab .att-card-header svg { width: 1.25rem; height: 1.25rem; color: var(--att-green); }
+.att-lab .att-query-tag {
+  color: #235c42;
+  border: 1px solid #c6dac8;
+  border-radius: 5px;
+  background: #eff7ed;
+  padding: .25rem .48rem;
+  font: 500 .8rem/1.25 var(--att-mono);
+}
+.att-lab .att-plot {
+  background-color: #f2f6ee;
+  background-image: radial-gradient(#c8d5c5 .8px, transparent .9px);
+  background-size: 12px 12px;
+  padding: 1rem 1.15rem 1.05rem;
+  border-bottom: 1px solid var(--att-line);
+}
+.att-lab .att-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  font-size: .78rem;
+  color: #495e50;
+}
+.att-lab .att-legend span { display: inline-flex; gap: .32rem; align-items: center; }
+.att-lab .att-legend .att-plot-help { margin-left: auto; }
+.att-lab .att-legend i { display: inline-block; width: .9rem; height: 2.5px; background: #458465; }
+.att-lab .att-legend span:nth-child(2) i { width: .46rem; height: .46rem; background: #bb592d; border-radius: 50%; }
+.att-lab .att-plot-inner { margin-inline: -.2rem; }
+.att-lab .att-arcs { display: block; width: 100%; height: clamp(114px, 12vw, 156px); overflow: visible; }
+.att-lab .att-base-line { stroke: #b0bead; stroke-dasharray: 2 5; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.att-lab .att-arc-paths path { fill: none; stroke: #216c49; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.att-lab .att-key-node { fill: #f2f6ee; stroke: #467d5e; stroke-width: 1.6px; }
+.att-lab .att-query-node { fill: #bd5b2b; stroke: #f8f8ec; stroke-width: 1.5px; }
+.att-lab .att-mask-node { fill: #c6ccc4; }
+.att-lab .att-tokens, .att-lab .att-bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.att-lab .att-tokens { align-items: start; justify-items: center; }
+.att-lab .att-token {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  min-height: 44px;
+  min-width: 0;
+  width: calc(100% - 4px);
+  color: var(--att-ink);
+  cursor: pointer;
+  padding: .18rem 0 0;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  font: 500 .93rem/1 var(--att-mono);
+}
+.att-lab .att-token span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: min(3.15rem, 100%);
+  max-width: 100%;
+  padding: .47rem .2rem;
+  background: #fff;
+  border: 1px solid #bdcbbc;
+  border-radius: 5px;
+}
+.att-lab .att-token small { font: 400 .75rem/1 var(--att-mono); color: #657365; }
+.att-lab .att-token[aria-pressed=true] span { background: #f8e7d8; border-color: #b76136; color: #773819; font-weight: 700; }
+.att-lab .att-token.att-masked-token span { background: #f2f4ef; color: #687368; border-style: dashed; }
+.att-lab .att-token:hover span { border-color: #367c54; }
+.att-lab :is(button, input, summary):focus-visible { outline: 3px solid #2c714d; outline-offset: 3px; }
+.att-lab .att-distribution { padding: 1.12rem 1.25rem 1.3rem; }
+.att-lab .att-dist-title, .att-lab .att-label-row, .att-lab .att-switch-row, .att-lab .att-range-ends {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+}
+.att-lab h3, .att-lab .att-label-row label, .att-lab .att-switch-row { font-size: .95rem; line-height: 1.4; font-weight: 620; }
+.att-lab .att-dist-title > span { font: .81rem/1 var(--att-mono); color: var(--att-soft); }
+.att-lab .att-bars { gap: .5rem; margin-top: .85rem; }
+.att-lab .att-bar { min-width: 0; font-family: var(--att-mono); }
+.att-lab .att-bar-word { display: block; font-size: .78rem; line-height: 1.4; color: var(--att-soft); }
+.att-lab .att-bar b { display: block; margin: .15rem 0 .4rem; font-size: clamp(.78rem, 1.15vw, 1rem); line-height: 1.35; font-weight: 550; }
+.att-lab .att-highest b { color: var(--att-green); font-weight: 700; }
+.att-lab .att-track { height: 5px; border-radius: 3px; background: #e8ede7; overflow: hidden; }
+.att-lab .att-track i { display: block; height: 100%; background: #639373; border-radius: inherit; }
+.att-lab .att-highest .att-track i { background: var(--att-green); }
+.att-lab .att-masked-bar b { font-family: inherit; font-weight: 400; font-size: .78rem; line-height: 1.55; color: var(--att-soft); }
+.att-lab .att-masked-bar .att-track { background: repeating-linear-gradient(110deg, #dae0d9 0 2px, transparent 2px 5px); }
+.att-lab .att-derivation { border-top: 1px solid var(--att-line); }
+.att-lab .att-derivation summary { padding: .85rem 1.25rem; font-size: .875rem; font-weight: 550; color: #3d5947; cursor: pointer; }
+.att-lab .att-derivation summary:focus-visible { outline-offset: -4px; }
+.att-lab .att-details-body { padding: 0 1.25rem 1.2rem; }
+.att-lab .att-details-body p, .att-lab .att-formula p, .att-lab .att-mask-copy, .att-lab .att-insight p { color: var(--att-soft); font-size: .9rem; line-height: 1.65; }
+.att-lab .att-table-scroll { overflow-x: auto; }
+.att-lab table { width: 100%; border-collapse: collapse; margin-top: .8rem; font: .8rem/1.4 var(--att-mono); }
+.att-lab caption { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.att-lab th, .att-lab td { text-align: left; padding: .45rem .35rem; white-space: nowrap; border-bottom: 1px solid #e3e9e2; }
+.att-lab thead { color: var(--att-soft); }
+.att-lab .att-control-body { padding: 1.05rem 1.25rem 1.15rem; }
+.att-lab .att-label-row label { display: inline-flex; align-items: center; gap: .35rem; }
+.att-lab .att-label-row code { font: .83rem/1 var(--att-mono); color: var(--att-soft); }
+.att-lab .att-label-row output { padding: .25rem .45rem; font: 600 .84rem/1.15 var(--att-mono); color: #205e42; background: #edf5ed; border: 1px solid #d6e3d5; border-radius: 4px; }
+.att-lab input[type=range] { appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; width: 100%; height: 26px; margin: .45rem 0 0; accent-color: var(--att-green); }
+.att-lab input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--att-green) var(--att-range-fill), #dce5db var(--att-range-fill)); height: 4px; border-radius: 9px; }
+.att-lab input[type=range]::-moz-range-track { background: #dce5db; height: 4px; border-radius: 9px; }
+.att-lab input[type=range]::-moz-range-progress { background: var(--att-green); height: 4px; }
+.att-lab input[type=range]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 17px; height: 17px; margin-top: -6.5px; border: 3px solid #fff; border-radius: 50%; background: var(--att-green); box-shadow: 0 0 0 1px #7c9d83; }
+.att-lab input[type=range]::-moz-range-thumb { width: 11px; height: 11px; border: 3px solid #fff; border-radius: 50%; background: var(--att-green); box-shadow: 0 0 0 1px #7c9d83; }
+.att-lab .att-range-ends { font-size: .77rem; color: var(--att-soft); }
+.att-lab .att-mask, .att-lab .att-formula { margin-top: 1rem; padding-top: .95rem; border-top: 1px solid var(--att-line); }
+.att-lab .att-switch-row { cursor: pointer; min-height: 25px; }
+.att-lab .att-switch { position: relative; }
+.att-lab .att-switch input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; z-index: 1; cursor: pointer; }
+.att-lab .att-switch i { display: block; width: 35px; height: 20px; border-radius: 10px; background: #8a958b; }
+.att-lab .att-switch i::after { content: ""; display: block; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.att-lab .att-switch input:checked + i { background: var(--att-green); }
+.att-lab .att-switch input:checked + i::after { transform: translateX(15px); }
+.att-lab .att-switch input:focus-visible + i { outline: 3px solid #2c714d; outline-offset: 3px; }
+.att-lab .att-mask-copy, .att-lab .att-formula p { margin-top: .4rem; }
+.att-lab .att-equation { display: flex; align-items: center; justify-content: flex-start; gap: .15rem; padding: .6rem 0 .4rem; color: #2c4d38; font: 1.12rem/1.25 Georgia, serif; }
+.att-lab .att-equation sub { align-self: center; transform: translateY(.4em); margin-left: -.12rem; font-size: .68em; }
+.att-lab .att-equation .att-frac { display: inline-grid; text-align: center; margin-inline: .1rem; }
+.att-lab .att-frac span:first-child { border-bottom: 1px solid #76917a; padding: 0 .28rem .15rem; }
+.att-lab .att-frac span:last-child { padding-top: .12rem; }
+.att-lab .att-math-paren { font: 2.15rem/1 Georgia, serif; }
+.att-lab .att-insight { padding: .75rem .85rem; margin-top: .9rem; background: #eff5ed; border-left: 3px solid #7e9e76; border-radius: 0 5px 5px 0; }
+.att-lab .att-insight h3 { font-size: .85rem; color: #2c5c3c; }
+.att-lab .att-insight p { margin-top: .25rem; color: #39533e; }
+@media (max-width: 800px) {
+  .att-lab { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .att-lab .att-card-header, .att-lab .att-control-body, .att-lab .att-distribution, .att-lab .att-derivation summary, .att-lab .att-details-body { padding-inline: .88rem; }
+  .att-lab .att-plot { padding-inline: .65rem; }
+  .att-lab .att-bars { gap: .3rem; }
+  .att-lab .att-token { font-size: .8rem; }
+  .att-lab .att-token span { min-width: min(2.4rem, 100%); }
+}
