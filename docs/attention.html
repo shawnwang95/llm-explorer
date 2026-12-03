@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153e2f">
-  <meta name="description" content="LLM Explorer 中文交互实验。在浏览器里调整参数，学习注意力机制。">
-  <title>注意力机制 · LLM Explorer</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explore attention weights by changing the query token, causal mask, and temperature.">
+  <title>Self-attention · LLM Explorer</title>
   <link rel="icon" href="./brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./labs/attention.css">
+  <script src="./i18n.js"></script>
+  <script defer src="./math.js"></script>
   <script>window.labs = {};</script>
   <script defer src="./labs/attention.js"></script>
-  <script defer src="./landscape.js"></script>
+  <script defer src="./labs/activation-attention-symbols.js"></script>
+  <script defer src="./symbols.js"></script>
   <script defer src="./site.js"></script>
 </head>
-<body data-lab="attention"><div id="app"></div><noscript>请启用 JavaScript，开始「注意力机制」交互实验。</noscript></body>
+<body data-lab="attention"><div id="app"></div><noscript>Enable JavaScript to use this experiment. <span lang="zh-CN">请启用 JavaScript 以使用此实验。</span></noscript></body>
 </html>

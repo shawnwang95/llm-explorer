@@ -1,0 +1,92 @@
+.tk-lab {
+  --tk-ink: #202b24;
+  --tk-muted: #536258;
+  --tk-rule: #dce2dd;
+  --tk-green: #176e4b;
+  --tk-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: var(--tk-ink);
+}
+.tk-layout { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.tk-panel { min-width: 0; padding: clamp(.95rem, 2vw, 1.4rem); border: 1px solid var(--tk-rule); border-radius: 6px; background: #fff; }
+.tk-panel h2 { margin: 0 0 1rem; font-size: 1.15rem; line-height: 1.35; letter-spacing: -.025em; }
+.tk-panel h3 { margin: 1.1rem 0 .15rem; font-size: 1rem; }
+.tk-panel label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .3rem; }
+.tk-panel textarea {
+  display: block; width: 100%; resize: vertical; min-height: 3rem; padding: .55rem .7rem;
+  border: 1px solid #adbcb0; border-radius: 4px; color: var(--tk-ink); background: #fff;
+  font: .95rem/1.5 var(--tk-mono);
+}
+.tk-lab .tk-hint, .tk-source, .tk-example { color: var(--tk-muted); font-size: .91rem; line-height: 1.55; }
+.tk-hint { margin: .35rem 0 .65rem; overflow-wrap: anywhere; }
+.tk-chart { display: grid; gap: 2px; }
+.tk-row {
+  display: grid; width: 100%; grid-template-columns: minmax(6.5rem, 1fr) minmax(2rem, 2.2fr) 2.25rem; gap: .65rem;
+  align-items: center; min-height: 2.3rem; border: 0; border-radius: 3px;
+  padding: .24rem .5rem; background: transparent; color: var(--tk-ink); text-align: start; font: inherit; font-size: .89rem;
+}
+.tk-row b { text-align: end; font: .9rem var(--tk-mono); }
+.tk-row:hover, .tk-row[aria-pressed="true"] { background: #eff5f0; }
+.tk-row[aria-pressed="true"] > span { color: var(--tk-green); font-weight: 650; }
+.tk-track { display: block; height: .55rem; background: #e8ede8; border-radius: 2px; }
+.tk-track i { display: block; height: 100%; background: #8ca995; border-radius: 2px; }
+.tk-row[aria-pressed="true"] .tk-track i { background: var(--tk-green); }
+.tk-result { margin-top: 1.05rem; padding-top: .8rem; border-top: 1px solid var(--tk-rule); }
+.tk-result h3 { margin: 0; }
+.tk-chips, .tk-boundaries { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tk-token {
+  display: grid; align-content: center; max-width: 100%; min-width: 2.5rem; gap: .12rem;
+  padding: .3rem .43rem; border: 1px solid #cbd8ce; border-radius: 4px;
+  text-align: center; background: #f5f8f4;
+}
+.tk-token code, .tk-token small, .tk-decode code, .tk-boundaries code, .tk-pairs code, .tk-history code { font-family: var(--tk-mono); overflow-wrap: anywhere; }
+.tk-token code { font-size: .87rem; }
+.tk-token small { font-size: .73rem; color: var(--tk-muted); }
+.tk-decode { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-top: .85rem; }
+.tk-decode strong { font-size: .86rem; }
+.tk-decode code { font-size: .92rem; color: var(--tk-green); white-space: pre-wrap; }
+.tk-example { margin: .9rem 0 0; }
+.tk-try { min-height: 2.4rem; padding: .15rem 0; border: none; background: transparent; color: var(--tk-green); font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; }
+.tk-boundaries { margin: .6rem 0; }
+.tk-boundaries > span { max-width: 100%; background: #f3f5f2; padding: .16rem .38rem; border-radius: 3px; color: var(--tk-muted); font-size: .8rem; overflow-wrap: anywhere; }
+.tk-train-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; justify-content: space-between; margin: .85rem 0 .25rem; }
+.tk-train-head h3 { margin: 0; }
+.tk-meta { font-size: .83rem; color: var(--tk-muted); }
+.tk-pairs { list-style: none; margin: .3rem 0; padding: 0; }
+.tk-pairs li { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; border-top: 1px solid var(--tk-rule); padding: .35rem 0; font-size: .91rem; }
+.tk-pairs li span { font-family: var(--tk-mono); color: var(--tk-muted); white-space: nowrap; }
+.tk-pairs li:first-child code { font-weight: 650; color: var(--tk-green); }
+.tk-controls { display: flex; flex-wrap: wrap; gap: .45rem; margin: .7rem 0; }
+.tk-controls button { min-height: 2.45rem; border: 1px solid #c7d1c8; border-radius: 4px; padding: .3rem .7rem; background: white; color: var(--tk-ink); font-size: .9rem; }
+.tk-controls .tk-primary { background: var(--tk-green); border-color: var(--tk-green); color: white; font-weight: 600; }
+.tk-controls button:hover:enabled { filter: brightness(.95); }
+.tk-controls button:disabled { opacity: .48; cursor: default; }
+.tk-rules { padding: .55rem 0; border-block: 1px solid var(--tk-rule); font-size: .9rem; }
+.tk-rules summary { cursor: pointer; font-weight: 600; }
+.tk-count { margin: .6rem 0 .85rem; font-size: .91rem; line-height: 1.55; color: var(--tk-muted); }
+.tk-count summary { cursor: pointer; font-weight: 600; color: var(--tk-ink); }
+.tk-count p { margin: .45rem 0 .2rem; }
+.tk-count ul { max-height: 10rem; overflow: auto; margin: 0; padding-inline-start: 1.2rem; overflow-wrap: anywhere; }
+.tk-history { margin: .35rem 0 0; padding-left: 1.65rem; max-height: 12rem; overflow: auto; }
+.tk-history li { padding: .16rem 0; overflow-wrap: anywhere; }
+.tk-comparison { margin-top: 1rem; }
+.tk-trade-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: start; font-size: .92rem; line-height: 1.5; }
+.tk-trade-table th, .tk-trade-table td { text-align: start; vertical-align: top; overflow-wrap: anywhere; padding: .55rem .7rem; border-top: 1px solid var(--tk-rule); }
+.tk-trade-table th:first-child { width: 14%; padding-left: 0; }
+.tk-trade-table thead { color: var(--tk-muted); }
+.tk-source { margin: .7rem 0 0; }
+.tk-source a { color: var(--tk-green); text-underline-offset: 3px; }
+@media (max-width: 800px) { .tk-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 460px) {
+  .tk-panel { padding: .8rem; }
+  .tk-row { grid-template-columns: minmax(6.1rem, 1.2fr) minmax(0, 1.65fr) 1.7rem; gap: .4rem; }
+  .tk-trade-table { font-size: .85rem; }
+  .tk-trade-table th, .tk-trade-table td { padding: .45rem .34rem; }
+  .tk-trade-table th:first-child { width: 21%; }
+  .tk-trade-table td:last-child { padding-right: 0; }
+}
+
+.tk-byte-rate { margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--tk-rule); }
+.tk-byte-rate h3 { margin-top: 0; }
+.tk-count h4 { margin: .85rem 0 .15rem; color: var(--tk-ink); font-size: .94rem; }
+.tk-count p { overflow-wrap: anywhere; }
+.tk-count math[display="block"], .tk-byte-rate math[display="block"] { margin: .7rem 0; color: var(--tk-ink); }
